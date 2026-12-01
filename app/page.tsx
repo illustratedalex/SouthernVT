@@ -9,7 +9,7 @@ import { isFeatureEnabled } from "@/lib/featureFlags";
 import { getBusinessListingsWithLiveClaimStatus } from "@/lib/businessListings.server";
 import { getCollections } from "@/lib/repositories/collectionRepository";
 import { createPageMetadata } from "@/lib/seo";
-import { formatEventDates, getVermontWeekend } from "@/lib/eventDates";
+import { formatEventDates, getVermontWeekend, selectWeekendEvents } from "@/lib/eventDates";
 import { getPublishedEvents } from "@/repositories/EventRepository";
 import { getPlaces } from "@/repositories/PlaceRepository";
 import { southernVT100Destinations } from "@/data/southernvt100";
@@ -54,14 +54,9 @@ export default async function Home() {
   ].slice(0, 3);
   if (!featuredCollections.length) featuredCollections.push(...yearRound.slice(0, 3));
 
-  const { today, friday, sunday } = getVermontWeekend(new Date());
-  const weekendEvents = events
-    .filter((event) =>
-      event.status === "published" && event.startDate <= sunday &&
-      (event.endDate || event.startDate) >= (today > friday ? today : friday),
-    )
-    .sort((a, b) => `${a.startDate}T${a.startTime}`.localeCompare(`${b.startDate}T${b.startTime}`))
-    .slice(0, 3);
+  const now = new Date();
+  const { friday, sunday } = getVermontWeekend(now);
+  const weekendEvents = selectWeekendEvents(events, now);
   const businessListings = await getBusinessListingsWithLiveClaimStatus();
   const businessCount = businessListings.length;
   const unclaimedBusinessCount = businessListings.filter((listing) => listing.claimStatus === "unclaimed").length;
@@ -285,16 +280,19 @@ export default async function Home() {
           {weekendEvents.length ? (
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {weekendEvents.map((event) => (
-                <Card key={event.id} variant="compact" className="p-5">
+                <Card key={event.id} variant="compact" className="min-w-0 p-5">
                   <MetaText as="p" variant="eyebrow">
                     {event.city} · {formatEventDates(event.startDate, event.endDate)}
                   </MetaText>
                   <h3 className="mt-2 text-xl font-semibold">
-                    <Link href={`/events/${event.slug}`} className="underline-offset-4 hover:underline">
+                    <Link href={`/events/${event.slug}`} className="inline-flex min-h-11 items-center underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">
                       {event.title}
                     </Link>
                   </h3>
-                  <p className="mt-2 line-clamp-3 text-sm leading-6 text-slate-700">{event.description}</p>
+                  {event.startDate === (event.endDate || event.startDate) && event.startTime ? (
+                    <p className="mt-1 text-sm font-medium text-slate-700">{event.startTime}{event.endTime ? `–${event.endTime}` : ""} local time</p>
+                  ) : null}
+                  <p className="mt-2 text-sm leading-6 text-slate-700">{event.description}</p>
                 </Card>
               ))}
             </div>
@@ -505,9 +503,9 @@ export default async function Home() {
         {seasonalCollection ? (
           <EditorialSection eyebrow="Seasonal Feature" title={seasonalTitle}>
             <Card variant="hero" className="overflow-hidden">
-              <div className="relative h-64">
+              <div className="relative min-h-64">
                 <div className="absolute inset-0 bg-[linear-gradient(120deg,rgba(20,50,38,0.88),rgba(216,177,93,0.28)),url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1800&q=80')] bg-cover bg-center" />
-                <div className="relative flex h-full flex-col justify-end p-6 text-(--color-cream)">
+                <div className="relative flex min-h-64 flex-col justify-end p-6 text-(--color-cream)">
                   <MetaText as="p" variant="eyebrow" className="text-(--color-maple-gold)">
                     Seasonal Spotlight
                   </MetaText>
@@ -525,8 +523,14 @@ export default async function Home() {
               </div>
             </Card>
           </EditorialSection>
-  
-        ) : null}
+        ) : (
+          <EditorialSection eyebrow="Seasonal Planning" title={`${feed.season} in Southern Vermont`} description="Find current events and explore existing guides while we prepare more seasonal collections.">
+            <div className="flex flex-wrap gap-4">
+              <Link href="/events" className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">Upcoming events</Link>
+              <Link href="/guides" className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">Explore travel guides</Link>
+            </div>
+          </EditorialSection>
+        )}
 
         <EditorialSection
           eyebrow="Editor's Picks"

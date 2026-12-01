@@ -4,10 +4,7 @@ import type { Deal } from "@/types/Deal";
 import type { Event } from "@/types/Event";
 import type { Place } from "@/types/Place";
 import { absoluteUrl } from "@/lib/seo";
-
-function isoDateTime(date: string, time: string) {
-  return `${date}T${time}:00`;
-}
+import { formatVermontEventDateTime } from "@/lib/eventDates";
 
 export function placeJsonLd(place: Place) {
   return {
@@ -41,13 +38,13 @@ export function eventJsonLd(event: Event, venueName?: string) {
     name: event.title,
     description: event.description,
     image: [event.featuredImage, ...event.gallery].slice(0, 5),
-    startDate: isoDateTime(event.startDate, event.startTime || "00:00"),
-    endDate: isoDateTime(event.endDate, event.endTime || "23:59"),
+    startDate: formatVermontEventDateTime(event.startDate, event.startTime),
+    endDate: formatVermontEventDateTime(event.endDate || event.startDate, event.endTime),
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     eventStatus: "https://schema.org/EventScheduled",
     location: {
       "@type": "Place",
-      name: venueName?.trim() || undefined,
+      name: venueName?.trim() || event.venueName?.trim() || undefined,
       address: {
         "@type": "PostalAddress",
         streetAddress: event.address,
