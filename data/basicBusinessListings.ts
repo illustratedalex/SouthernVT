@@ -217,4 +217,23 @@ const seeds = Object.entries(seedsByTown)
   .sort(([left], [right]) => left.localeCompare(right))
   .flatMap(([, townSeeds]) => [...townSeeds].sort((left, right) => left.name.localeCompare(right.name)));
 
-export const basicBusinessListings: BusinessListing[] = seeds.map(createBasicListing);
+// Keep these separate from the alphabetized legacy seeds: older claims use index-based IDs.
+const editorialSeeds: BasicListingSeed[] = [
+  {"name":"Bennington Community Market","slug":"bennington-community-market","category":"Shopping","town":"Bennington","county":"Bennington County","address":"239 Main Street, Bennington, VT 05201","website":"https://www.benningtonmarket.com/","completenessScore":58},
+  {"name":"Rockingham Roasters","slug":"rockingham-roasters-bellows-falls","category":"Cafe","town":"Bellows Falls","county":"Windham County","address":"3 Rockingham Street, Bellows Falls, VT 05101","website":"https://www.rockinghamroasters.coffee/","completenessScore":58},
+  {"name":"The Village Roost","slug":"village-roost-wilmington","category":"Cafe","town":"Wilmington","county":"Windham County","address":"20 West Main Street, Wilmington, VT 05363","website":"https://www.villageroost.com/","completenessScore":58},
+  {"name":"Yalla Vermont","slug":"yalla-vermont-brattleboro","category":"Restaurant","town":"Brattleboro","county":"Windham County","address":"80 Main Street, Brattleboro, VT 05301","website":"https://www.yallavermont.com/find-us","phone":"802-579-1309","completenessScore":62},
+];
+
+const reviewedAt = "2026-12-01T13:50:00.000Z";
+
+export const basicBusinessListings: BusinessListing[] = [
+  ...seeds.map(createBasicListing),
+  ...editorialSeeds.map((seed) => ({
+    ...createBasicListing(seed, 0),
+    id: `business-basic-${seed.slug}`,
+    createdAt: reviewedAt,
+    updatedAt: reviewedAt,
+    lastReviewedAt: reviewedAt,
+  })),
+];
