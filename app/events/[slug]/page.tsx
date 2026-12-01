@@ -48,7 +48,7 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
   }
 
   const [venue, allPlaces, allDeals] = await Promise.all([getPlaceById(event.venuePlaceId), getPlaces(), getPublishedDeals()]);
-  const jsonLd = eventJsonLd(event);
+  const jsonLd = eventJsonLd(event, venue?.name);
 
   const relatedPlaces = allPlaces.filter((place) => place.id === event.venuePlaceId || place.tags.some((tag) => event.tags.includes(tag))).slice(0, 4);
   const nearbyPlaces = allPlaces.filter((place) => place.city === event.city && place.id !== event.venuePlaceId).slice(0, 4);

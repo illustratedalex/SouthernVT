@@ -34,7 +34,7 @@ export function placeJsonLd(place: Place) {
   };
 }
 
-export function eventJsonLd(event: Event) {
+export function eventJsonLd(event: Event, venueName?: string) {
   return {
     "@context": "https://schema.org",
     "@type": "Event",
@@ -47,7 +47,7 @@ export function eventJsonLd(event: Event) {
     eventStatus: "https://schema.org/EventScheduled",
     location: {
       "@type": "Place",
-      name: event.title,
+      name: venueName?.trim() || undefined,
       address: {
         "@type": "PostalAddress",
         streetAddress: event.address,
