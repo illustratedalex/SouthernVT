@@ -55,6 +55,7 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
   const relatedDeals = allDeals.filter((deal) => deal.status === "published" && (deal.placeId === event.venuePlaceId || deal.tags.some((tag) => event.tags.includes(tag)))).slice(0, 4);
 
   const eventDates = formatEventDates(event.startDate, event.endDate);
+  const isMultiDay = event.startDate !== event.endDate;
 
   return (
     <main className="min-h-screen bg-(--color-cream) text-(--color-slate)">
@@ -81,7 +82,7 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
         <QuickFacts
           facts={[
             { label: "Date", value: eventDates },
-            { label: "Time", value: event.startTime, detail: `${event.endTime} end` },
+            { label: "Time (local)", value: isMultiDay ? `${event.startTime} first day` : event.startTime, detail: isMultiDay ? `${event.endTime} last day · see daily hours in the description` : `${event.endTime} end` },
             { label: "Venue", value: venue?.name ?? event.address, detail: `${event.city}, ${event.state}` },
             { label: "Cost", value: event.cost || "Contact organizer", detail: event.ticketUrl ? "Tickets available" : "Check organizer details" },
           ]}
@@ -146,7 +147,9 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
               <div className="space-y-2 text-sm leading-7 text-slate-700">
                 <p>{event.organizerName}</p>
                 <p>{event.organizerEmail}</p>
-                {event.organizerWebsite ? <p>{event.organizerWebsite}</p> : null}
+                {event.organizerWebsite ? (
+                  <p><a className="underline underline-offset-2" href={event.organizerWebsite}>Organizer website</a></p>
+                ) : null}
               </div>
             </ContentSection>
 
