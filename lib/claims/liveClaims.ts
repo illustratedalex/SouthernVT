@@ -1,5 +1,5 @@
 import "server-only";
-import { basicBusinessListings } from "@/data/basicBusinessListings";
+import { getBusinessListings } from "@/lib/businessListings";
 import type { BusinessListing } from "@/types/BusinessListing";
 import type { BusinessClaim, BusinessClaimInput, ClaimReviewInput, ClaimStatus } from "@/types/Claim";
 
@@ -287,7 +287,7 @@ export async function getOwnedBusinessListings(userId: string): Promise<Business
 
   const rows = await parseJsonResponse<BusinessOwnerRow[]>(response);
   const listingIds = new Set(rows.map((row) => row.business_listing_id));
-  return basicBusinessListings.filter((listing) => listingIds.has(listing.id));
+  return getBusinessListings().filter((listing) => listingIds.has(listing.id));
 }
 
 export async function isActiveBusinessOwner(userId: string, businessListingId: string): Promise<boolean> {

@@ -1,16 +1,17 @@
 import "server-only";
-import { basicBusinessListings } from "@/data/basicBusinessListings";
+import { getBusinessListings } from "@/lib/businessListings";
 import { getBusinessClaimStatusMap } from "@/lib/claims/liveClaims";
 import type { BusinessListing } from "@/types/BusinessListing";
 
 export async function getBusinessListingsWithLiveClaimStatus(): Promise<BusinessListing[]> {
+  const listings = getBusinessListings();
   const statusMap = await getBusinessClaimStatusMap();
 
   if (!statusMap.size) {
-    return basicBusinessListings;
+    return listings;
   }
 
-  return basicBusinessListings.map((listing) => {
+  return listings.map((listing) => {
     const liveClaimStatus = statusMap.get(listing.id);
     if (!liveClaimStatus) {
       return listing;

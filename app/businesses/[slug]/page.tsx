@@ -6,7 +6,9 @@ import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import { TravelerExperiences } from "@/components/public/TravelerExperiences";
 import { Badge } from "@/components/ui";
+import { ListingSources } from "@/components/content/ListingSources";
 import { buildClaimListingHref } from "@/lib/claims/claimListingUrl";
+import { getBusinessListingProvenance } from "@/lib/businessListingProvenance";
 import {
   getBusinessListingCategoryIcon,
   getBusinessListingBySlug,
@@ -30,7 +32,9 @@ async function buildBusinessMetadataDescription(slug: string) {
   }
 
   if (listing.status === "basic") {
-    return `${listing.name} in ${listing.town}, ${listing.county}. Basic listing. Details may be incomplete.`;
+    const summary = listing.description.replace(/\s+/g, " ").trim();
+    const clipped = summary.length > 150 ? `${summary.slice(0, 147).trimEnd()}...` : summary;
+    return `${listing.name} in ${listing.town}, ${listing.county}. ${clipped} Basic, unclaimed listing. Details may be incomplete.`;
   }
 
   return `${listing.name} in ${listing.town}, ${listing.county}. ${listing.description}`;
@@ -69,6 +73,7 @@ export default async function BusinessPage({ params }: BusinessPageProps) {
       ? "A claim request is already in review. Owners can still contact SouthernVT if details need correction."
       : "This listing has already been claimed by the business owner.";
   const relationshipSnapshot = getBusinessRelationshipSnapshot(listing.slug);
+  const provenance = getBusinessListingProvenance(listing.slug);
 
   return (
     <main className="min-h-screen bg-(--color-cream) text-(--color-slate)">
@@ -88,7 +93,7 @@ export default async function BusinessPage({ params }: BusinessPageProps) {
           <div className="mt-5 flex flex-wrap gap-2">
             <Badge variant={getBusinessListingStatusTone(listing.status)}>{getBusinessListingStatusLabel(listing.status)}</Badge>
             <Badge variant="subtle">{getBusinessListingClaimLabel(listing.claimStatus)}</Badge>
-            {listing.isVerified ? <Badge variant="amber">Verified by SouthernVT</Badge> : null}
+            {listing.isVerified ? <Badge variant="amber">Verified by SouthernVT</Badge> : <Badge variant="subtle">Not verified</Badge>}
             {listing.isFoundingPartner ? <Badge variant="featured">Founding Partner</Badge> : null}
           </div>
 
@@ -183,6 +188,8 @@ export default async function BusinessPage({ params }: BusinessPageProps) {
               </div>
             </div>
           </article>
+
+          {provenance ? <ListingSources sources={provenance.sources} notes={provenance.notes} /> : null}
 
           <article className="rounded-[28px] border border-[#e8dfc8] bg-white p-6 shadow-sm">
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#1f3b2f]">Status Language</p>
@@ -279,11 +286,11 @@ export default async function BusinessPage({ params }: BusinessPageProps) {
             {listing.isVerified ? <Badge variant="forest">Personally Visited</Badge> : null}
             {listing.isVerified ? <Badge variant="amber">Photo Verified</Badge> : null}
             {listing.isVerified ? <Badge variant="featured">SouthernVT Recommended</Badge> : null}
-            {!listing.isVerified ? <Badge variant="subtle">Verification in progress</Badge> : null}
+            {!listing.isVerified ? <Badge variant="subtle">Not verified</Badge> : null}
           </div>
         </article>
 
-        <TravelerExperiences listingType={listing.category} />
+        {listing.isVerified ? <TravelerExperiences listingType={listing.category} /> : null}
       </section>
 
       <Footer />

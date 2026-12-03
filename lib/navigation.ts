@@ -10,6 +10,7 @@ export const publicNavigationGroups: NavigationGroup[] = [
     href: "/places",
     items: [
       { label: "Places", href: "/places" },
+      { label: "Towns", href: "/towns" },
       { label: "Collections", href: "/collections" },
       { label: "Events", href: "/events" },
       { label: "Deals", href: "/deals" },
@@ -38,6 +39,7 @@ export const publicNavigationGroups: NavigationGroup[] = [
     href: "/businesses",
     items: [
       { label: "Businesses", href: "/businesses" },
+      { label: "Categories", href: "/categories" },
       { label: "Claim a Listing", href: "/businesses" },
       { label: "Founding Partners", href: "/founding-partners" },
       { label: "Partner Portal", href: "/partner-portal" },
@@ -47,6 +49,8 @@ export const publicNavigationGroups: NavigationGroup[] = [
 
 export const footerLinks = [
   { label: "About", href: "/about" },
+  { label: "FAQ", href: "/faq" },
+  { label: "Towns", href: "/towns" },
   { label: "Our Coverage", href: "/our-coverage" },
   { label: "Why Trust SouthernVT?", href: "/why-trust-southernvt" },
   { label: "Founding Partners", href: "/founding-partners" },
