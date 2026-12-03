@@ -28,8 +28,15 @@ export async function DraftGuideArticle({ guide }: { guide: DraftGuide }) {
     return [];
   });
 
+  const published = guide.status === "published";
+
   return (
-    <DraftPageShell eyebrow={`Draft · ${guide.articleType}`} title={guide.title} lede={guide.subtitle}>
+    <DraftPageShell
+      eyebrow={published ? guide.articleType : `Draft · ${guide.articleType}`}
+      title={guide.title}
+      lede={guide.subtitle}
+      showDraftNotice={!published}
+    >
       <article className="space-y-6 rounded-[28px] border border-[#e8dfc8] bg-white p-6 shadow-sm">
         <p className="text-sm leading-7 text-slate-600">{guide.excerpt}</p>
         <dl className="grid gap-4 text-sm sm:grid-cols-3">
@@ -43,7 +50,7 @@ export async function DraftGuideArticle({ guide }: { guide: DraftGuide }) {
           </div>
           <div>
             <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">Status</dt>
-            <dd className="mt-1 text-slate-800">Draft</dd>
+            <dd className="mt-1 text-slate-800">{published ? "Published" : "Draft"}</dd>
           </div>
         </dl>
         <MarkdownBody markdown={guide.body} />

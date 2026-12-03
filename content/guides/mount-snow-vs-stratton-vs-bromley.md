@@ -5,7 +5,7 @@ title: "Mount Snow vs. Stratton vs. Bromley: Which Southern Vermont Mountain Fit
 subtitle: "A side-by-side look at official terrain numbers, location, and the kind of day each resort is built for"
 excerpt: "Compare Mount Snow, Stratton, and Bromley using each resort’s published mountain statistics, then decide which southern Vermont ski day matches your group, driving plan, and terrain preferences."
 articleType: guide
-status: draft
+status: published
 author: SouthernVT Editorial
 featuredImage: ""
 gallery: []

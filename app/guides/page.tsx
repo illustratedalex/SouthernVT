@@ -26,20 +26,36 @@ export default async function GuidesPage({ searchParams }: GuidesPageProps) {
   const loadedArticles = await getPublishedArticles();
   const publishedArticles = Array.isArray(loadedArticles) ? loadedArticles : [];
   const publishedSlugs = new Set(publishedArticles.map((article) => article.slug));
-  const draftGuides = getDraftGuides().filter((guide) => !publishedSlugs.has(guide.slug));
+  const editorialGuides = getDraftGuides().filter((guide) => !publishedSlugs.has(guide.slug));
+  const publishedEditorialGuides = editorialGuides.filter((guide) => guide.status === "published");
+  const draftGuides = editorialGuides.filter((guide) => guide.status !== "published");
   const articles = publishedArticles;
   const featuredArticles = articles.filter((article) => article.featured).slice(0, 3);
 
-  const articleTypes = [...new Set(articles.map((article) => article.articleType))].sort((a, b) => a.localeCompare(b));
-  const categories = [...new Set(articles.flatMap((article) => (Array.isArray(article.categories) ? article.categories : [])))].sort((a, b) => a.localeCompare(b));
+  const articleTypes = [...new Set([...articles.map((article) => article.articleType), ...publishedEditorialGuides.map((guide) => guide.articleType)])].sort((a, b) => a.localeCompare(b));
+  const categories = [...new Set([
+    ...articles.flatMap((article) => (Array.isArray(article.categories) ? article.categories : [])),
+    ...publishedEditorialGuides.flatMap((guide) => guide.categories),
+  ])].sort((a, b) => a.localeCompare(b));
 
-  const filtered = articles.filter((article) => {
-    const haystack = `${article.title} ${article.subtitle} ${article.excerpt} ${article.author} ${(Array.isArray(article.categories) ? article.categories : []).join(" ")} ${(Array.isArray(article.tags) ? article.tags : []).join(" ")}`.toLowerCase();
+  const matchesGuideFilters = (item: { title: string; subtitle: string; excerpt: string; author: string; articleType: string; categories: string[]; tags: string[] }) => {
+    const haystack = `${item.title} ${item.subtitle} ${item.excerpt} ${item.author} ${item.categories.join(" ")} ${item.tags.join(" ")}`.toLowerCase();
     const matchesSearch = !search || haystack.includes(search);
-    const matchesType = type === "all" || article.articleType.toLowerCase() === type;
-    const matchesCategory = category === "all" || (Array.isArray(article.categories) && article.categories.some((item) => item.toLowerCase() === category));
+    const matchesType = type === "all" || item.articleType.toLowerCase() === type;
+    const matchesCategory = category === "all" || item.categories.some((entry) => entry.toLowerCase() === category);
     return matchesSearch && matchesType && matchesCategory;
-  });
+  };
+
+  const filtered = articles.filter((article) => matchesGuideFilters({
+    title: article.title,
+    subtitle: article.subtitle,
+    excerpt: article.excerpt,
+    author: article.author,
+    articleType: article.articleType,
+    categories: Array.isArray(article.categories) ? article.categories : [],
+    tags: Array.isArray(article.tags) ? article.tags : [],
+  }));
+  const filteredEditorial = publishedEditorialGuides.filter((guide) => matchesGuideFilters(guide));
 
   return (
     <main className="min-h-screen bg-(--color-cream) text-(--color-slate)">
@@ -98,12 +114,23 @@ export default async function GuidesPage({ searchParams }: GuidesPageProps) {
         <section className="space-y-4">
           <div className="flex items-end justify-between gap-2">
             <h2 className="text-3xl font-semibold text-slate-900">Guide grid</h2>
-            <p className="text-sm text-slate-600">{filtered.length} result{filtered.length === 1 ? "" : "s"}</p>
+            <p className="text-sm text-slate-600">{filtered.length + filteredEditorial.length} result{filtered.length + filteredEditorial.length === 1 ? "" : "s"}</p>
           </div>
 
-          {filtered.length ? (
+          {filtered.length || filteredEditorial.length ? (
             <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
               {filtered.map((article) => <ArticleCard key={article.id} article={article} />)}
+              {filteredEditorial.map((guide) => (
+                <article key={guide.slug} className="rounded-[26px] border border-[#e8dfc8] bg-white p-5 shadow-sm">
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#1f3b2f]">{guide.articleType}</p>
+                  <h3 className="mt-3 text-xl font-semibold text-slate-900">{guide.title}</h3>
+                  <p className="mt-2 text-sm font-medium text-slate-600">{guide.subtitle}</p>
+                  <p className="mt-3 line-clamp-4 text-sm leading-7 text-slate-700">{guide.excerpt}</p>
+                  <Link href={`/guides/${guide.slug}`} className="mt-5 inline-flex rounded-full bg-(--color-forest-green) px-4 py-2 text-sm font-semibold text-(--color-cream)">
+                    Read guide
+                  </Link>
+                </article>
+              ))}
             </div>
           ) : (
             <div className="rounded-[24px] border border-[#e8dfc8] bg-white p-6 text-sm leading-7 text-slate-700 shadow-sm">No published guides match this filter set yet.</div>

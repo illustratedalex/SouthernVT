@@ -5,7 +5,7 @@ title: "A Weekend in Manchester, Vermont"
 subtitle: "A two-day plan for the village, Hildene, and a Mount Equinox drive, with official hours you can actually plan around"
 excerpt: "Spend a weekend in Manchester with a realistic Saturday-Sunday plan: Hildene, downtown walking, and Mount Equinox Skyline Drive, using official hours, rates, and seasonal closures."
 articleType: itinerary
-status: draft
+status: published
 author: SouthernVT Editorial
 featuredImage: ""
 gallery: []

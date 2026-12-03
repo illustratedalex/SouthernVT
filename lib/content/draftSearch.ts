@@ -42,7 +42,7 @@ export function getDraftSearchEntries(publishedGuideSlugs: ReadonlySet<string> =
     .map((guide) => ({
       id: `draft-guide-${guide.slug}`,
       title: guide.title,
-      subtitle: `${guide.articleType} · Draft`,
+      subtitle: guide.articleType,
       type: "guide",
       url: `/guides/${guide.slug}`,
       keywords: [guide.title, guide.subtitle, guide.excerpt, guide.articleType, guide.targetKeyword, ...guide.categories, ...guide.tags],

@@ -5,7 +5,7 @@ title: "A Southern Vermont Fall Foliage Itinerary"
 subtitle: "A two-day leaf-peeping plan built around official timing advice, Skyline Drive, and the Route 9 corridor"
 excerpt: "Plan a southern Vermont foliage weekend using Vermont Tourism’s official timing guidance, Mount Equinox Skyline Drive hours and rates, and a Route 9 drive between Brattleboro and Bennington."
 articleType: itinerary
-status: draft
+status: published
 author: SouthernVT Editorial
 featuredImage: ""
 gallery: []
