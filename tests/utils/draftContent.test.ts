@@ -38,7 +38,7 @@ describe("draft editorial content", () => {
     }
 
     for (const guide of getDraftGuides()) {
-      expect(guide.status).toBe("draft");
+      expect(guide.status).toBe("published");
       expect(guide.body).toContain("## Sources");
       expect(markdownBody(`content/guides/${guide.slug}.md`)).toBe(guide.body);
     }
@@ -107,6 +107,7 @@ describe("merged business listings", () => {
     expect(getBusinessListingBySlug("jamaica-state-park")?.category).toBe("Outdoor Recreation");
     expect(getBusinessListingBySlug("yalla-vermont-brattleboro")?.phone).toBe("802-579-1309");
     expect(getBusinessListingBySlug("arlington-green-covered-bridge")?.description).not.toContain("Basic SouthernVT listing");
+    expect(getBusinessListingBySlug("tc-s-restaurant-west-dover")?.website).toBe("https://www.tcsrestaurantvt.com/");
   });
 
   it("keeps public routes from sharing a path", () => {

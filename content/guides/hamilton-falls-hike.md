@@ -5,7 +5,7 @@ title: "Hiking to Hamilton Falls in Jamaica State Park"
 subtitle: "How to reach one of Vermont’s largest waterfalls safely, and why swimming here is not recommended"
 excerpt: "A practical guide to the hike from Jamaica State Park to Hamilton Falls, using official Vermont State Parks trail information, day-use details, and the park’s own safety warnings."
 articleType: guide
-status: draft
+status: published
 author: SouthernVT Editorial
 featuredImage: ""
 gallery: []

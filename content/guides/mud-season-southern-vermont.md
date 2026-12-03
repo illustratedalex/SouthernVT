@@ -5,7 +5,7 @@ title: "Mud Season in Southern Vermont: How to Travel When the Dirt Roads Soften
 subtitle: "What thaw actually does to back roads, where to check conditions, and how to plan a trip that does not depend on gravel"
 excerpt: "A practical guide to Vermont mud season in the southern counties, including why there is no single statewide dirt-road map, how to use official condition resources, and how to keep a weekend on solid ground."
 articleType: guide
-status: draft
+status: published
 author: SouthernVT Editorial
 featuredImage: ""
 gallery: []

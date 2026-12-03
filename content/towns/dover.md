@@ -34,6 +34,6 @@ Use the Mount Snow website for conditions, ticket products, and trail status, an
 - 1846 Tavern and Restaurant (Restaurant)
 - 1MTN (Restaurant) — https://www.1mtndining.com/
 - Black Ember Grill (Restaurant) — https://www.blackembergrill.com/
-- TC's Restaurant (Restaurant) — https://www.tcsrestaurantvt.com/https://www.tcsrestaurantvt.com/
+- TC's Restaurant (Restaurant) — https://www.tcsrestaurantvt.com/
 - Two Tannery Road (Restaurant)
 - Equipe Sport (Shopping)
