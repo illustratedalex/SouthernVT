@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import { BusinessListingCard } from "@/components/public/BusinessListingCard";
@@ -49,6 +50,10 @@ export default async function BusinessesPage({ searchParams }: BusinessesPagePro
             This is the public directory foundation. Listings can start basic, then get claimed, verified, and improved over time.
           </p>
           <p className="mt-3 text-sm font-medium text-slate-200/95">Find your business, then choose Claim this listing.</p>
+          <p className="mt-4 flex flex-wrap gap-4 text-sm font-semibold">
+            <Link href="/towns" className="underline underline-offset-4">Town guides</Link>
+            <Link href="/categories" className="underline underline-offset-4">Category guides</Link>
+          </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Badge variant="featured">Not paid placement</Badge>
             <Badge variant="subtle" className="border-white/20 bg-white/10 text-white">Beta directory · details may be incomplete</Badge>

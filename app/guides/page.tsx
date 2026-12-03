@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
+import Link from "next/link";
 import { ArticleCard } from "@/components/public/ArticleCard";
+import { getDraftGuides } from "@/lib/content/draftEditorial";
 import { createPageMetadata } from "@/lib/seo";
 import { getPublishedArticles } from "@/repositories/ArticleRepository";
 
@@ -22,7 +24,10 @@ export default async function GuidesPage({ searchParams }: GuidesPageProps) {
   const category = params.category?.trim().toLowerCase() || "all";
 
   const loadedArticles = await getPublishedArticles();
-  const articles = Array.isArray(loadedArticles) ? loadedArticles : [];
+  const publishedArticles = Array.isArray(loadedArticles) ? loadedArticles : [];
+  const publishedSlugs = new Set(publishedArticles.map((article) => article.slug));
+  const draftGuides = getDraftGuides().filter((guide) => !publishedSlugs.has(guide.slug));
+  const articles = publishedArticles;
   const featuredArticles = articles.filter((article) => article.featured).slice(0, 3);
 
   const articleTypes = [...new Set(articles.map((article) => article.articleType))].sort((a, b) => a.localeCompare(b));
@@ -67,6 +72,25 @@ export default async function GuidesPage({ searchParams }: GuidesPageProps) {
             <p className="text-xs font-semibold uppercase tracking-[0.24em] text-(--color-pine)">Featured guides</p>
             <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
               {featuredArticles.map((article) => <ArticleCard key={article.id} article={article} />)}
+            </div>
+          </section>
+        ) : null}
+
+        {draftGuides.length ? (
+          <section className="space-y-4">
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-(--color-pine)">Draft guides</p>
+            <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+              {draftGuides.map((guide) => (
+                <article key={guide.slug} className="rounded-[26px] border border-[#e8dfc8] bg-white p-5 shadow-sm">
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#1f3b2f]">Draft · {guide.articleType}</p>
+                  <h3 className="mt-3 text-xl font-semibold text-slate-900">{guide.title}</h3>
+                  <p className="mt-2 text-sm font-medium text-slate-600">{guide.subtitle}</p>
+                  <p className="mt-3 line-clamp-4 text-sm leading-7 text-slate-700">{guide.excerpt}</p>
+                  <Link href={`/guides/${guide.slug}`} className="mt-5 inline-flex rounded-full bg-(--color-forest-green) px-4 py-2 text-sm font-semibold text-(--color-cream)">
+                    Read guide
+                  </Link>
+                </article>
+              ))}
             </div>
           </section>
         ) : null}

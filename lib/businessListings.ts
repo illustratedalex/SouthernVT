@@ -1,5 +1,5 @@
-import { basicBusinessListings } from "@/data/basicBusinessListings";
 import type { BusinessListing, BusinessListingClaimStatus, BusinessListingStatus } from "@/types/BusinessListing";
+import { getMergedBusinessListings } from "@/lib/mergeBusinessListings";
 
 const categoryIcons: Record<string, string> = {
   Attraction: "📍",
@@ -13,6 +13,8 @@ const categoryIcons: Record<string, string> = {
   "General Store": "🛒",
   Lodging: "🏨",
   Museum: "🏛️",
+  Glass: "🪟",
+  Maker: "🛠️",
   "Outdoor Recreation": "🥾",
   Restaurant: "🍽️",
   Shopping: "🛍️",
@@ -50,19 +52,19 @@ const directFilterCategories = new Set<string>(
 const serviceCategories = new Set(["Bakery", "Distillery", "Farm Stand", "General Store", "Museum", "Outdoor Recreation", "Winery"]);
 
 export function getBusinessListings() {
-  return basicBusinessListings;
+  return getMergedBusinessListings();
 }
 
 export function getBusinessListingBySlug(slug: string) {
-  return basicBusinessListings.find((listing) => listing.slug === slug) ?? null;
+  return getBusinessListings().find((listing) => listing.slug === slug) ?? null;
 }
 
 export function getBusinessListingTowns() {
-  return [...new Set(basicBusinessListings.map((listing) => listing.town))].sort((left, right) => left.localeCompare(right));
+  return [...new Set(getBusinessListings().map((listing) => listing.town))].sort((left, right) => left.localeCompare(right));
 }
 
 export function getBusinessListingCategories() {
-  return [...new Set(basicBusinessListings.map((listing) => listing.category))].sort((left, right) => left.localeCompare(right));
+  return [...new Set(getBusinessListings().map((listing) => listing.category))].sort((left, right) => left.localeCompare(right));
 }
 
 export function getBusinessListingFilterCategories() {

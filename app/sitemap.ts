@@ -1,11 +1,12 @@
-import type { MetadataRoute } from "next";
 import { getBusinessListings } from "@/lib/businessListings";
 import { getPublishedArticles } from "@/repositories/ArticleRepository";
 import { getPublishedDeals } from "@/repositories/DealRepository";
 import { getPublishedEvents } from "@/repositories/EventRepository";
 import { getPlaces } from "@/repositories/PlaceRepository";
 import { getCollections } from "@/lib/repositories/collectionRepository";
+import { getDraftCategories, getDraftGuides, getDraftTowns } from "@/lib/content/draftEditorial";
 import { absoluteUrl } from "@/lib/seo";
+import type { MetadataRoute } from "next";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const businessListings = getBusinessListings();
@@ -25,6 +26,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: absoluteUrl("/about"),
       changeFrequency: "monthly",
       priority: 0.5,
+    },
+    {
+      url: absoluteUrl("/faq"),
+      changeFrequency: "monthly",
+      priority: 0.5,
+    },
+    {
+      url: absoluteUrl("/towns"),
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: absoluteUrl("/categories"),
+      changeFrequency: "weekly",
+      priority: 0.8,
     },
     {
       url: absoluteUrl("/"),
@@ -136,5 +152,49 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.75,
   }));
 
-  return [...staticEntries, ...placeEntries, ...businessEntries, ...collectionEntries, ...eventEntries, ...articleEntries, ...dealEntries];
+  const publishedGuideSlugs = new Set(articles.map((article) => article.slug));
+  const draftGuideEntries: MetadataRoute.Sitemap = getDraftGuides()
+    .filter((guide) => !publishedGuideSlugs.has(guide.slug))
+    .map((guide) => ({
+      url: absoluteUrl(`/guides/${guide.slug}`),
+      lastModified: new Date(guide.updatedAt),
+      changeFrequency: "weekly" as const,
+      priority: 0.7,
+    }));
+
+  const townEntries: MetadataRoute.Sitemap = getDraftTowns().map((town) => ({
+    url: absoluteUrl(`/towns/${town.slug}`),
+    changeFrequency: "weekly",
+    priority: 0.7,
+  }));
+
+  const categoryEntries: MetadataRoute.Sitemap = getDraftCategories().map((category) => ({
+    url: absoluteUrl(`/categories/${category.slug}`),
+    changeFrequency: "weekly",
+    priority: 0.7,
+  }));
+
+  return dedupeSitemap([
+    ...staticEntries,
+    ...placeEntries,
+    ...businessEntries,
+    ...collectionEntries,
+    ...eventEntries,
+    ...articleEntries,
+    ...draftGuideEntries,
+    ...dealEntries,
+    ...townEntries,
+    ...categoryEntries,
+  ]);
+}
+
+function dedupeSitemap(entries: MetadataRoute.Sitemap): MetadataRoute.Sitemap {
+  const seen = new Set<string>();
+  const unique: MetadataRoute.Sitemap = [];
+  for (const entry of entries) {
+    if (seen.has(entry.url)) continue;
+    seen.add(entry.url);
+    unique.push(entry);
+  }
+  return unique;
 }

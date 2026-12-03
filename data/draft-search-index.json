@@ -1,0 +1,282 @@
+{
+  "towns": [
+    {
+      "slug": "arlington",
+      "title": "Arlington, Vermont",
+      "town": "Arlington",
+      "county": "Bennington County"
+    },
+    {
+      "slug": "bellows-falls",
+      "title": "Bellows Falls, Vermont",
+      "town": "Bellows Falls",
+      "county": "Windham County"
+    },
+    {
+      "slug": "bennington",
+      "title": "Bennington, Vermont",
+      "town": "Bennington",
+      "county": "Bennington County"
+    },
+    {
+      "slug": "brattleboro",
+      "title": "Brattleboro, Vermont",
+      "town": "Brattleboro",
+      "county": "Windham County"
+    },
+    {
+      "slug": "chester",
+      "title": "Chester, Vermont",
+      "town": "Chester",
+      "county": "Windsor County"
+    },
+    {
+      "slug": "dorset",
+      "title": "Dorset, Vermont",
+      "town": "Dorset",
+      "county": "Bennington County"
+    },
+    {
+      "slug": "dover",
+      "title": "Dover and Mount Snow, Vermont",
+      "town": "Dover",
+      "county": "Windham County"
+    },
+    {
+      "slug": "grafton",
+      "title": "Grafton, Vermont",
+      "town": "Grafton",
+      "county": "Windham County"
+    },
+    {
+      "slug": "jamaica",
+      "title": "Jamaica, Vermont",
+      "town": "Jamaica",
+      "county": "Windham County"
+    },
+    {
+      "slug": "londonderry",
+      "title": "Londonderry, Vermont",
+      "town": "Londonderry",
+      "county": "Windham County"
+    },
+    {
+      "slug": "ludlow",
+      "title": "Ludlow, Vermont",
+      "town": "Ludlow",
+      "county": "Windsor County"
+    },
+    {
+      "slug": "manchester",
+      "title": "Manchester, Vermont",
+      "town": "Manchester",
+      "county": "Bennington County"
+    },
+    {
+      "slug": "newfane",
+      "title": "Newfane, Vermont",
+      "town": "Newfane",
+      "county": "Windham County"
+    },
+    {
+      "slug": "putney",
+      "title": "Putney, Vermont",
+      "town": "Putney",
+      "county": "Windham County"
+    },
+    {
+      "slug": "springfield",
+      "title": "Springfield, Vermont",
+      "town": "Springfield",
+      "county": "Windsor County"
+    },
+    {
+      "slug": "stratton",
+      "title": "Stratton and Bondville, Vermont",
+      "town": "Stratton",
+      "county": "Windham County"
+    },
+    {
+      "slug": "townshend",
+      "title": "Townshend, Vermont",
+      "town": "Townshend",
+      "county": "Windham County"
+    },
+    {
+      "slug": "weston",
+      "title": "Weston, Vermont",
+      "town": "Weston",
+      "county": "Windsor County"
+    },
+    {
+      "slug": "wilmington",
+      "title": "Wilmington, Vermont",
+      "town": "Wilmington",
+      "county": "Windham County"
+    }
+  ],
+  "categories": [
+    {
+      "slug": "breweries-and-distilleries",
+      "title": "Breweries, distilleries, and wineries",
+      "categories": [
+        "Distillery",
+        "Brewery",
+        "Winery"
+      ]
+    },
+    {
+      "slug": "cafes-and-bakeries",
+      "title": "Cafes and bakeries",
+      "categories": [
+        "Bakery",
+        "Cafe"
+      ]
+    },
+    {
+      "slug": "farms-and-food-shops",
+      "title": "Farms, farm stands, and food shops",
+      "categories": [
+        "Farm Stand",
+        "Bakery",
+        "Cafe"
+      ]
+    },
+    {
+      "slug": "lodging",
+      "title": "Places to stay in Southern Vermont",
+      "categories": [
+        "Lodging"
+      ]
+    },
+    {
+      "slug": "museums-and-arts",
+      "title": "Museums, theaters, and galleries",
+      "categories": [
+        "Museum",
+        "Gallery"
+      ]
+    },
+    {
+      "slug": "outdoors",
+      "title": "Parks, trails, and outdoor recreation",
+      "categories": [
+        "Outdoor Recreation",
+        "Attraction",
+        "Campground"
+      ]
+    },
+    {
+      "slug": "restaurants",
+      "title": "Restaurants and pubs in Southern Vermont",
+      "categories": [
+        "Restaurant"
+      ]
+    },
+    {
+      "slug": "shopping",
+      "title": "Shops and general stores",
+      "categories": [
+        "General Store",
+        "Shopping"
+      ]
+    }
+  ],
+  "guides": [
+    {
+      "slug": "hamilton-falls-hike",
+      "title": "Hiking to Hamilton Falls in Jamaica State Park",
+      "subtitle": "How to reach one of Vermont’s largest waterfalls safely, and why swimming here is not recommended",
+      "excerpt": "A practical guide to the hike from Jamaica State Park to Hamilton Falls, using official Vermont State Parks trail information, day-use details, and the park’s own safety warnings.",
+      "articleType": "guide",
+      "categories": [
+        "Hiking",
+        "State Parks",
+        "Southern Vermont"
+      ],
+      "tags": [
+        "Hamilton Falls",
+        "Jamaica State Park",
+        "West River Trail",
+        "waterfall hike"
+      ],
+      "targetKeyword": "Hamilton Falls Vermont hike"
+    },
+    {
+      "slug": "mount-snow-vs-stratton-vs-bromley",
+      "title": "Mount Snow vs. Stratton vs. Bromley: Which Southern Vermont Mountain Fits Your Trip?",
+      "subtitle": "A side-by-side look at official terrain numbers, location, and the kind of day each resort is built for",
+      "excerpt": "Compare Mount Snow, Stratton, and Bromley using each resort’s published mountain statistics, then decide which southern Vermont ski day matches your group, driving plan, and terrain preferences.",
+      "articleType": "guide",
+      "categories": [
+        "Skiing",
+        "Winter",
+        "Southern Vermont"
+      ],
+      "tags": [
+        "Mount Snow",
+        "Stratton",
+        "Bromley",
+        "ski comparison"
+      ],
+      "targetKeyword": "Mount Snow vs Stratton vs Bromley"
+    },
+    {
+      "slug": "mud-season-southern-vermont",
+      "title": "Mud Season in Southern Vermont: How to Travel When the Dirt Roads Soften",
+      "subtitle": "What thaw actually does to back roads, where to check conditions, and how to plan a trip that does not depend on gravel",
+      "excerpt": "A practical guide to Vermont mud season in the southern counties, including why there is no single statewide dirt-road map, how to use official condition resources, and how to keep a weekend on solid ground.",
+      "articleType": "guide",
+      "categories": [
+        "Seasonal Guides",
+        "Driving",
+        "Southern Vermont"
+      ],
+      "tags": [
+        "mud season",
+        "dirt roads",
+        "spring travel",
+        "Vermont driving"
+      ],
+      "targetKeyword": "mud season southern Vermont"
+    },
+    {
+      "slug": "southern-vermont-fall-foliage-itinerary",
+      "title": "A Southern Vermont Fall Foliage Itinerary",
+      "subtitle": "A two-day leaf-peeping plan built around official timing advice, Skyline Drive, and the Route 9 corridor",
+      "excerpt": "Plan a southern Vermont foliage weekend using Vermont Tourism’s official timing guidance, Mount Equinox Skyline Drive hours and rates, and a Route 9 drive between Brattleboro and Bennington.",
+      "articleType": "itinerary",
+      "categories": [
+        "Fall Foliage",
+        "Itineraries",
+        "Scenic Drives"
+      ],
+      "tags": [
+        "fall foliage",
+        "Skyline Drive",
+        "Molly Stark",
+        "southern Vermont"
+      ],
+      "targetKeyword": "southern Vermont fall foliage itinerary"
+    },
+    {
+      "slug": "weekend-in-manchester-vermont",
+      "title": "A Weekend in Manchester, Vermont",
+      "subtitle": "A two-day plan for the village, Hildene, and a Mount Equinox drive, with official hours you can actually plan around",
+      "excerpt": "Spend a weekend in Manchester with a realistic Saturday-Sunday plan: Hildene, downtown walking, and Mount Equinox Skyline Drive, using official hours, rates, and seasonal closures.",
+      "articleType": "itinerary",
+      "categories": [
+        "Weekend Getaways",
+        "Manchester",
+        "Itineraries"
+      ],
+      "tags": [
+        "Manchester Vermont",
+        "Hildene",
+        "Skyline Drive",
+        "weekend itinerary"
+      ],
+      "targetKeyword": "weekend in Manchester Vermont"
+    }
+  ]
+}

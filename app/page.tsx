@@ -519,12 +519,26 @@ export default async function Home() {
               <BusinessListingCard key={listing.id} listing={listing} />
             ))}
           </div>
-          <Link
-            href="/businesses"
-            className="mt-5 inline-flex rounded-full border border-[#d7cbb3] bg-white px-5 py-3 text-sm font-semibold text-slate-800 motion-safe:transition motion-safe:hover:bg-[#fcfaf6]"
-          >
-            Browse all business listings
-          </Link>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <Link
+              href="/businesses"
+              className="inline-flex rounded-full border border-[#d7cbb3] bg-white px-5 py-3 text-sm font-semibold text-slate-800 motion-safe:transition motion-safe:hover:bg-[#fcfaf6]"
+            >
+              Browse all business listings
+            </Link>
+            <Link
+              href="/towns"
+              className="inline-flex rounded-full border border-[#d7cbb3] bg-white px-5 py-3 text-sm font-semibold text-slate-800 motion-safe:transition motion-safe:hover:bg-[#fcfaf6]"
+            >
+              Town guides
+            </Link>
+            <Link
+              href="/categories"
+              className="inline-flex rounded-full border border-[#d7cbb3] bg-white px-5 py-3 text-sm font-semibold text-slate-800 motion-safe:transition motion-safe:hover:bg-[#fcfaf6]"
+            >
+              Category guides
+            </Link>
+          </div>
         </EditorialSection>
 
         <section className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">

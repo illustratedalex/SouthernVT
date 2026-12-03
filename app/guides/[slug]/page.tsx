@@ -19,7 +19,9 @@ import { StorySidebar } from "@/components/story/StorySidebar";
 import { CompassEngine } from "@/lib/compass/CompassEngine";
 import { DiscoveryService } from "@/lib/discovery/DiscoveryService";
 import { articleJsonLd } from "@/lib/jsonLd";
-import { createArticleMetadata } from "@/lib/seo";
+import { DraftGuideArticle } from "@/components/content/DraftGuideArticle";
+import { getDraftGuide, getDraftGuides } from "@/lib/content/draftEditorial";
+import { createArticleMetadata, createPageMetadata } from "@/lib/seo";
 import { getArticleBySlug, getPublishedArticles } from "@/repositories/ArticleRepository";
 import type { Article } from "@/types/Article";
 import type { Story } from "@/types/Story";
@@ -30,31 +32,55 @@ interface GuideDetailPageProps {
 
 export async function generateStaticParams() {
   const articles = await getPublishedArticles();
-  return articles.map((article) => ({ slug: article.slug }));
+  const slugs = new Set(articles.map((article) => article.slug));
+  for (const guide of getDraftGuides()) {
+    slugs.add(guide.slug);
+  }
+  return [...slugs].map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: GuideDetailPageProps): Promise<Metadata> {
   const { slug } = await params;
   const article = await getArticleBySlug(slug);
 
-  if (!article || article.status !== "published") {
-    return {
-      title: "Guide Not Found | SouthernVT",
-      description: "This guide is not currently available.",
-      robots: { index: false, follow: false },
-    };
+  if (article && article.status === "published") {
+    return createArticleMetadata(article);
   }
 
-  return createArticleMetadata(article);
+  const draft = getDraftGuide(slug);
+  if (draft) {
+    return createPageMetadata({
+      title: draft.seoTitle || draft.title,
+      description: draft.seoDescription || draft.excerpt,
+      path: `/guides/${draft.slug}`,
+      type: "article",
+    });
+  }
+
+  return {
+    title: "Guide Not Found | SouthernVT",
+    description: "This guide is not currently available.",
+    robots: { index: false, follow: false },
+  };
 }
 
 export default async function GuideDetailPage({ params }: GuideDetailPageProps) {
   const { slug } = await params;
   const article = await getArticleBySlug(slug);
 
-  if (!article || article.status !== "published") {
-    notFound();
+  if (article && article.status === "published") {
+    return <PublishedGuide article={article} />;
   }
+
+  const draft = getDraftGuide(slug);
+  if (draft) {
+    return <DraftGuideArticle guide={draft} />;
+  }
+
+  notFound();
+}
+
+async function PublishedGuide({ article }: { article: Article }) {
 
   const [relatedPlaces, relatedCollections, relatedEvents, relatedDeals, compassPlaces, compassCollections, compassEvents, compassDeals] = await Promise.all([
     DiscoveryService.getRelatedPlaces({ articleId: article.id, limit: 4 }),

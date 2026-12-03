@@ -1,5 +1,6 @@
 import { getCollections } from "@/lib/repositories/collectionRepository";
-import { basicBusinessListings } from "@/data/basicBusinessListings";
+import { getDraftSearchEntries } from "@/lib/content/draftSearch";
+import { getBusinessListings } from "@/lib/businessListings";
 import { getArticles } from "@/repositories/ArticleRepository";
 import { getEvents } from "@/repositories/EventRepository";
 import { getPlaces } from "@/repositories/PlaceRepository";
@@ -66,7 +67,7 @@ async function buildSearchIndex(): Promise<SearchResult[]> {
       ],
     }));
 
-  const businessResults: SearchResult[] = basicBusinessListings.map((business) => ({
+  const businessResults: SearchResult[] = getBusinessListings().map((business) => ({
     id: business.id,
     title: business.name,
     subtitle: `${business.category} · ${business.town}, ${business.county}`,
@@ -84,6 +85,9 @@ async function buildSearchIndex(): Promise<SearchResult[]> {
       "lodging",
     ],
   }));
+
+  const publishedGuideSlugs = new Set(articles.filter((article) => article.status === "published").map((article) => article.slug));
+  const draftResults = getDraftSearchEntries(publishedGuideSlugs);
 
   const guideResults: SearchResult[] = articles
     .filter((article) => article.status === "published")
@@ -121,7 +125,7 @@ async function buildSearchIndex(): Promise<SearchResult[]> {
       ],
     }));
 
-  return [...placeResults, ...businessResults, ...guideResults, ...collectionResults, ...eventResults];
+  return [...placeResults, ...businessResults, ...guideResults, ...draftResults, ...collectionResults, ...eventResults];
 }
 
 function filterAndGroupResults(query: string, index: SearchResult[]): GroupedSearchResults {
