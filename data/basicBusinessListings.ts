@@ -227,6 +227,51 @@ const editorialSeeds: BasicListingSeed[] = [
 
 const reviewedAt = "2026-12-01T13:50:00.000Z";
 
+const editorialSeedsDec8: BasicListingSeed[] = [
+  {
+    "name": "Museum of Things Tiny and Found",
+    "slug": "museum-of-things-tiny-and-found-brattleboro",
+    "category": "Museum",
+    "town": "Brattleboro",
+    "county": "Windham County",
+    "address": "139 Main Street, Brattleboro, VT 05301",
+    "website": "https://www.museumoftiny.com/",
+    "completenessScore": 58
+  },
+  {
+    "name": "Canal Street Art Gallery",
+    "slug": "canal-street-art-gallery-bellows-falls",
+    "category": "Gallery",
+    "town": "Bellows Falls",
+    "county": "Windham County",
+    "address": "23 Canal Street, Bellows Falls, VT 05101",
+    "website": "https://canalstreetartgallery.com/contact.html",
+    "completenessScore": 58
+  },
+  {
+    "name": "Tavernier Chocolates",
+    "slug": "tavernier-chocolates-brattleboro",
+    "category": "Shopping",
+    "town": "Brattleboro",
+    "county": "Windham County",
+    "address": "128 Main Street, Brattleboro, VT 05301",
+    "website": "https://www.tavernierchocolates.com/factory-shop/",
+    "completenessScore": 58
+  },
+  {
+    "name": "Bellows Falls Community Bike Project",
+    "slug": "bellows-falls-community-bike-project",
+    "category": "Shopping",
+    "town": "Bellows Falls",
+    "county": "Windham County",
+    "address": "30 Henry Street, Bellows Falls, VT 05101",
+    "website": "https://bfbike.org/",
+    "completenessScore": 58
+  },
+];
+
+const reviewedAtDec8 = "2026-12-08T14:04:00.000Z";
+
 export const basicBusinessListings: BusinessListing[] = [
   ...seeds.map(createBasicListing),
   ...editorialSeeds.map((seed) => ({
@@ -235,5 +280,12 @@ export const basicBusinessListings: BusinessListing[] = [
     createdAt: reviewedAt,
     updatedAt: reviewedAt,
     lastReviewedAt: reviewedAt,
+  })),
+  ...editorialSeedsDec8.map((seed) => ({
+    ...createBasicListing(seed, 0),
+    id: `business-basic-${seed.slug}`,
+    createdAt: reviewedAtDec8,
+    updatedAt: reviewedAtDec8,
+    lastReviewedAt: reviewedAtDec8,
   })),
 ];

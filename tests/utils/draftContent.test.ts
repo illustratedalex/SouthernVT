@@ -82,12 +82,19 @@ describe("merged business listings", () => {
 
     const importedSlugs = new Set(imported.map((listing) => listing.slug));
     const retained = basicBusinessListings.filter((listing) => !importedSlugs.has(listing.slug));
-    expect(retained.map((listing) => listing.slug).sort()).toEqual([
+    // Keep the original editorial entries while allowing the weekly collection to grow.
+    expect(retained.map((listing) => listing.slug)).toEqual(expect.arrayContaining([
       "bennington-community-market",
       "rockingham-roasters-bellows-falls",
       "village-roost-wilmington",
       "yalla-vermont-brattleboro",
-    ]);
+    ]));
+    const legacy = basicBusinessListings.filter((listing) => /^business-basic-\d+$/.test(listing.id));
+    expect(legacy).toHaveLength(126);
+    expect(legacy.every((listing) => importedSlugs.has(listing.slug))).toBe(true);
+    for (const listing of retained) {
+      expect(listing.id).toBe(`business-basic-${listing.slug}`);
+    }
     expect(merged).toHaveLength(basicBusinessListings.length + imported.length - 126 - 6);
     expect(getBusinessListingBySlug("the-works-bakery-caf-brattleboro")).toBeNull();
     expect(getBusinessListingBySlug("the-works-bakery-cafe-brattleboro")?.address).toContain("118 Main");
