@@ -272,6 +272,41 @@ const editorialSeedsDec8: BasicListingSeed[] = [
 
 const reviewedAtDec8 = "2026-12-08T14:04:00.000Z";
 
+const editorialSeedsDec15: BasicListingSeed[] = [
+  {
+    "name": "River Artisans Cooperative",
+    "slug": "river-artisans-cooperative-bellows-falls",
+    "category": "Shopping",
+    "town": "Bellows Falls",
+    "county": "Windham County",
+    "address": "28 Village Square, Bellows Falls, VT 05101",
+    "website": "https://www.riverartisanscooperative.com/visit-us",
+    "completenessScore": 58
+  },
+  {
+    "name": "The Rock and Hammer",
+    "slug": "the-rock-and-hammer-bellows-falls",
+    "category": "Shopping",
+    "town": "Bellows Falls",
+    "county": "Windham County",
+    "address": "26 Village Square, Bellows Falls, VT 05101",
+    "website": "https://www.therockandhammer.com/business-information.html",
+    "completenessScore": 58
+  },
+  {
+    "name": "Green Mountain Spinnery",
+    "slug": "green-mountain-spinnery-putney",
+    "category": "Shopping",
+    "town": "Putney",
+    "county": "Windham County",
+    "address": "7 Brickyard Lane, Putney, VT 05346",
+    "website": "https://www.spinnery.com/about-us/visit-us/",
+    "completenessScore": 58
+  },
+];
+
+const reviewedAtDec15 = "2026-12-15T14:00:00.000Z";
+
 export const basicBusinessListings: BusinessListing[] = [
   ...seeds.map(createBasicListing),
   ...editorialSeeds.map((seed) => ({
@@ -287,5 +322,12 @@ export const basicBusinessListings: BusinessListing[] = [
     createdAt: reviewedAtDec8,
     updatedAt: reviewedAtDec8,
     lastReviewedAt: reviewedAtDec8,
+  })),
+  ...editorialSeedsDec15.map((seed) => ({
+    ...createBasicListing(seed, 0),
+    id: `business-basic-${seed.slug}`,
+    createdAt: reviewedAtDec15,
+    updatedAt: reviewedAtDec15,
+    lastReviewedAt: reviewedAtDec15,
   })),
 ];
