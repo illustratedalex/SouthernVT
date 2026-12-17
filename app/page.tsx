@@ -9,8 +9,12 @@ import { isFeatureEnabled } from "@/lib/featureFlags";
 import { getBusinessListingsWithLiveClaimStatus } from "@/lib/businessListings.server";
 import { getCollections } from "@/lib/repositories/collectionRepository";
 import { createPageMetadata } from "@/lib/seo";
+import { formatEventDates, getVermontWeekend, selectWeekendEvents } from "@/lib/eventDates";
+import { getPublishedEvents } from "@/repositories/EventRepository";
 import { getPlaces } from "@/repositories/PlaceRepository";
 import { southernVT100Destinations } from "@/data/southernvt100";
+
+export const revalidate = 3600;
 
 export const metadata = createPageMetadata({
   title: "Southern Vermont | Travel & Adventure",
@@ -19,12 +23,13 @@ export const metadata = createPageMetadata({
 });
 
 export default async function Home() {
-  const [feed, premiumProfilesEnabled, editorialIntelligenceEnabled, places, collections] = await Promise.all([
+  const [feed, premiumProfilesEnabled, editorialIntelligenceEnabled, places, collections, events] = await Promise.all([
     ExperienceService.getHomeFeed(6),
     isFeatureEnabled("premiumProfiles"),
     isFeatureEnabled("editorialIntelligence"),
     getPlaces(),
     getCollections(),
+    getPublishedEvents(),
   ]);
 
   const publishedPlaces = places.filter((place) => place.status === "published");
@@ -41,7 +46,17 @@ export default async function Home() {
 
   const hamiltonFalls = placesBySlug.get("hamilton-falls") ?? featuredPlace ?? publishedPlaces[0] ?? null;
 
-  const featuredCollections = publishedCollections.filter((collection) => collection.featured).slice(0, 3);
+  const inSeason = publishedCollections.filter((collection) => collection.season === feed.season);
+  const yearRound = publishedCollections.filter((collection) => collection.season === "Year-Round");
+  const featuredCollections = [
+    ...inSeason.filter((collection) => collection.featured),
+    ...yearRound.filter((collection) => collection.featured),
+  ].slice(0, 3);
+  if (!featuredCollections.length) featuredCollections.push(...yearRound.slice(0, 3));
+
+  const now = new Date();
+  const { friday, sunday } = getVermontWeekend(now);
+  const weekendEvents = selectWeekendEvents(events, now);
   const businessListings = await getBusinessListingsWithLiveClaimStatus();
   const businessCount = businessListings.length;
   const unclaimedBusinessCount = businessListings.filter((listing) => listing.claimStatus === "unclaimed").length;
@@ -101,15 +116,12 @@ export default async function Home() {
     .map((slug) => placesBySlug.get(slug))
     .filter((place): place is NonNullable<(typeof publishedPlaces)[number]> => Boolean(place));
 
-  const isFall = feed.season.toLowerCase().includes("fall");
-  const seasonalCollection =
-    publishedCollections.find((collection) => collection.season === (isFall ? "Fall" : "Summer")) ??
-    featuredCollections[0] ??
-    null;
-  const seasonalTitle = isFall ? "Fall Foliage in Southern Vermont" : "Summer in Southern Vermont";
-  const seasonalSubtitle = isFall
-    ? "Scenic drives, mountain overlooks, and village stops tuned for peak color."
-    : "Waterfalls, riverside trails, and fresh-air weekends made for long days outside.";
+  const seasonalCollection = inSeason.find((collection) => collection.featured) ?? inSeason[0]
+    ?? yearRound.find((collection) => collection.slug !== "breweries-and-bites")
+    ?? null;
+  const seasonalTitle = seasonalCollection?.season === "Year-Round"
+    ? "Things to do year-round in Southern Vermont"
+    : `${feed.season} in Southern Vermont`;
   const intelligenceSummary = getEditorialIntelligenceSummary();
   const southernVT100Published = southernVT100Destinations.filter((destination) => destination.editorialStatus === "Published").length;
 
@@ -260,6 +272,38 @@ export default async function Home() {
       </section>
 
       <section className="mx-auto max-w-7xl space-y-9 px-6 py-10 sm:px-8 lg:px-10">
+        <EditorialSection
+          eyebrow="Local Events"
+          title="This Weekend in Southern Vermont"
+          description={formatEventDates(friday, sunday)}
+        >
+          {weekendEvents.length ? (
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {weekendEvents.map((event) => (
+                <Card key={event.id} variant="compact" className="min-w-0 p-5">
+                  <MetaText as="p" variant="eyebrow">
+                    {event.city} · {formatEventDates(event.startDate, event.endDate)}
+                  </MetaText>
+                  <h3 className="mt-2 text-xl font-semibold">
+                    <Link href={`/events/${event.slug}`} className="inline-flex min-h-11 items-center underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">
+                      {event.title}
+                    </Link>
+                  </h3>
+                  {event.startDate === (event.endDate || event.startDate) && event.startTime ? (
+                    <p className="mt-1 text-sm font-medium text-slate-700">{event.startTime}{event.endTime ? `–${event.endTime}` : ""} local time</p>
+                  ) : null}
+                  <p className="mt-2 text-sm leading-6 text-slate-700">{event.description}</p>
+                </Card>
+              ))}
+            </div>
+          ) : (
+            <p className="text-sm text-slate-700">No events are listed for this weekend yet.</p>
+          )}
+          <Link href="/events" className="mt-4 inline-flex min-h-11 items-center font-semibold underline underline-offset-4">
+            See all upcoming events
+          </Link>
+        </EditorialSection>
+
         <EditorialSection
           eyebrow="Featured Guide"
           title="Breweries & Bites"
@@ -456,28 +500,37 @@ export default async function Home() {
           </div>
         </EditorialSection>
 
-        <EditorialSection eyebrow="Seasonal Feature" title={seasonalTitle} description={seasonalSubtitle}>
-          <Card variant="hero" className="overflow-hidden">
-            <div className="relative h-64">
-              <div className="absolute inset-0 bg-[linear-gradient(120deg,rgba(20,50,38,0.88),rgba(216,177,93,0.28)),url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1800&q=80')] bg-cover bg-center" />
-              <div className="relative flex h-full flex-col justify-end p-6 text-(--color-cream)">
-                <MetaText as="p" variant="eyebrow" className="text-(--color-maple-gold)">
-                  Seasonal Spotlight
-                </MetaText>
-                <h3 className="mt-2 text-3xl font-semibold">{seasonalCollection ? seasonalCollection.title : seasonalTitle}</h3>
-                <p className="mt-2 max-w-3xl text-sm leading-7 text-slate-100">
-                  {seasonalCollection ? seasonalCollection.description : "Seasonal routes and stories updated for right-now travel planning."}
-                </p>
-                <Link
-                  href={seasonalCollection ? `/collections/${seasonalCollection.slug}` : "/collections"}
-                  className="mt-4 inline-flex w-fit text-sm font-semibold text-(--color-maple-gold) underline underline-offset-4"
-                >
-                  Explore seasonal guide
-                </Link>
+        {seasonalCollection ? (
+          <EditorialSection eyebrow="Seasonal Feature" title={seasonalTitle}>
+            <Card variant="hero" className="overflow-hidden">
+              <div className="relative min-h-64">
+                <div className="absolute inset-0 bg-[linear-gradient(120deg,rgba(20,50,38,0.88),rgba(216,177,93,0.28)),url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1800&q=80')] bg-cover bg-center" />
+                <div className="relative flex min-h-64 flex-col justify-end p-6 text-(--color-cream)">
+                  <MetaText as="p" variant="eyebrow" className="text-(--color-maple-gold)">
+                    Seasonal Spotlight
+                  </MetaText>
+                  <h3 className="mt-2 text-3xl font-semibold">{seasonalCollection.title}</h3>
+                  <p className="mt-2 max-w-3xl text-sm leading-7 text-slate-100">
+                    {seasonalCollection.description}
+                  </p>
+                  <Link
+                    href={`/collections/${seasonalCollection.slug}`}
+                    className="mt-4 inline-flex w-fit text-sm font-semibold text-(--color-maple-gold) underline underline-offset-4"
+                  >
+                    Explore seasonal guide
+                  </Link>
+                </div>
               </div>
+            </Card>
+          </EditorialSection>
+        ) : (
+          <EditorialSection eyebrow="Seasonal Planning" title={`${feed.season} in Southern Vermont`} description="Find current events and explore existing guides while we prepare more seasonal collections.">
+            <div className="flex flex-wrap gap-4">
+              <Link href="/events" className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">Upcoming events</Link>
+              <Link href="/guides" className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">Explore travel guides</Link>
             </div>
-          </Card>
-        </EditorialSection>
+          </EditorialSection>
+        )}
 
         <EditorialSection
           eyebrow="Editor's Picks"

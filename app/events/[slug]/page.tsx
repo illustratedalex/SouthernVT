@@ -47,8 +47,9 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
     notFound();
   }
 
-  const [venue, allPlaces, allDeals] = await Promise.all([getPlaceById(event.venuePlaceId), getPlaces(), getPublishedDeals()]);
-  const jsonLd = eventJsonLd(event);
+  const [venue, allPlaces, allDeals] = await Promise.all([event.venuePlaceId ? getPlaceById(event.venuePlaceId) : Promise.resolve(null), getPlaces(), getPublishedDeals()]);
+  const venueName = venue?.name || event.venueName || event.address;
+  const jsonLd = eventJsonLd(event, venue?.name);
 
   const relatedPlaces = allPlaces.filter((place) => place.id === event.venuePlaceId || place.tags.some((tag) => event.tags.includes(tag))).slice(0, 4);
   const nearbyPlaces = allPlaces.filter((place) => place.city === event.city && place.id !== event.venuePlaceId).slice(0, 4);
@@ -74,7 +75,7 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
       >
         <div className="space-y-3 text-sm leading-7 text-slate-200">
           <p>{eventDates}</p>
-          <p>{venue?.name ?? event.address}</p>
+          <p>{venueName}</p>
         </div>
       </HeroImage>
 
@@ -83,7 +84,7 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
           facts={[
             { label: "Date", value: eventDates },
             { label: "Time (local)", value: isMultiDay ? `${event.startTime} first day` : event.startTime, detail: isMultiDay ? `${event.endTime} last day · see daily hours in the description` : `${event.endTime} end` },
-            { label: "Venue", value: venue?.name ?? event.address, detail: `${event.city}, ${event.state}` },
+            { label: "Venue", value: venueName, detail: `${event.city}, ${event.state}` },
             { label: "Cost", value: event.cost || "Contact organizer", detail: event.ticketUrl ? "Tickets available" : "Check organizer details" },
           ]}
         />
@@ -137,7 +138,7 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
           <aside className="space-y-6 lg:sticky lg:top-24 lg:h-fit">
             <ContentSection title="Venue" eyebrow="Location" description="Where the event is taking place.">
               <div className="space-y-2 text-sm leading-7 text-slate-700">
-                <p>{venue?.name ?? event.address}</p>
+                <p>{venueName}</p>
                 <p>{event.address}, {event.city}, {event.state} {event.zip}</p>
                 {venue ? <p>{venue.hours}</p> : null}
               </div>
