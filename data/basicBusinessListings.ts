@@ -307,6 +307,54 @@ const editorialSeedsDec15: BasicListingSeed[] = [
 
 const reviewedAtDec15 = "2026-12-15T14:00:00.000Z";
 
+const editorialSeedsDec29: BasicListingSeed[] = [
+  {
+    "name": "Bartleby’s Books",
+    "slug": "bartlebys-books-wilmington",
+    "category": "Shopping",
+    "town": "Wilmington",
+    "county": "Windham County",
+    "address": "17 West Main Street, Wilmington, VT 05363",
+    "website": "https://www.myvermontbookstore.com/",
+    "completenessScore": 58
+  },
+  {
+    "name": "Earth & Sea Fish Market",
+    "slug": "earth-and-sea-fish-market-manchester",
+    "category": "Shopping",
+    "town": "Manchester",
+    "county": "Bennington County",
+    "address": "3757 Richville Road, Manchester Center, VT 05255",
+    "website": "https://www.earthandseafishmarket.com/retail",
+    "phone": "802-362-1679",
+    "completenessScore": 62
+  },
+  {
+    "name": "The Village Chocolate Shoppe",
+    "slug": "the-village-chocolate-shoppe-bennington",
+    "category": "Shopping",
+    "town": "Bennington",
+    "county": "Bennington County",
+    "address": "471 Main Street, Bennington, VT 05201",
+    "website": "https://www.thevillagechocolateshoppe.com/contact-us/",
+    "phone": "802-447-3789",
+    "completenessScore": 62
+  },
+  {
+    "name": "ReNew Salvage",
+    "slug": "renew-salvage-brattleboro",
+    "category": "Shopping",
+    "town": "Brattleboro",
+    "county": "Windham County",
+    "address": "234 Elliot Street, Brattleboro, VT 05301",
+    "website": "https://renewsalvage.net/",
+    "phone": "802-246-2400",
+    "completenessScore": 62
+  }
+];
+
+const reviewedAtDec29 = "2026-12-29T14:07:00.000Z";
+
 export const basicBusinessListings: BusinessListing[] = [
   ...seeds.map(createBasicListing),
   ...editorialSeeds.map((seed) => ({
@@ -329,5 +377,12 @@ export const basicBusinessListings: BusinessListing[] = [
     createdAt: reviewedAtDec15,
     updatedAt: reviewedAtDec15,
     lastReviewedAt: reviewedAtDec15,
+  })),
+  ...editorialSeedsDec29.map((seed) => ({
+    ...createBasicListing(seed, 0),
+    id: `business-basic-${seed.slug}`,
+    createdAt: reviewedAtDec29,
+    updatedAt: reviewedAtDec29,
+    lastReviewedAt: reviewedAtDec29,
   })),
 ];
