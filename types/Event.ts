@@ -14,6 +14,7 @@ export interface Event {
   startTime: string;
   endTime: string;
   venuePlaceId: string;
+  venueName?: string;
   address: string;
   city: string;
   state: string;
